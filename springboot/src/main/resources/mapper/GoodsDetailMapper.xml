@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.GoodsDetailMapper">
+
+    <select id="selectAll" resultType="com.example.entity.GoodsDetail">
+        SELECT goods_detail.*,
+        goods.name AS goodsName
+        FROM
+        goods_detail
+        LEFT JOIN goods ON goods_detail.goods_id = goods.id
+        <where>
+            <if test="goodsId != null"> AND goods_detail.goods_id = #{goodsId}</if>
+            <if test="place != null and place != ''">AND goods_detail.place LIKE CONCAT('%', #{place}, '%')</if>
+            <if test="time != null and time != ''">AND goods_detail.time LIKE CONCAT('%', #{time}, '%')</if>
+            <if test="quality != null and quality != ''">AND goods_detail.quality LIKE CONCAT('%', #{quality}, '%')</if>
+            <if test="goodsName != null and goodsName != ''">AND goods.name LIKE CONCAT('%', #{goodsName}, '%')</if>
+        </where>
+        ORDER BY goods_detail.id DESC
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.GoodsDetail">
+        select * from `goods_detail` where id = #{id}
+    </select>
+
+
+    <delete id="deleteById">
+        delete from `goods_detail` where id = #{id}
+    </delete>
+<!--    动态新增-->
+    <insert id="insert" parameterType="com.example.entity.GoodsDetail" useGeneratedKeys="true">
+        insert into `goods_detail`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="goodsId != null">goods_id,</if>
+            <if test="place != null">place,</if>
+            <if test="time != null">time,</if>
+            <if test="quality != null">quality,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="goodsId != null">#{goodsId},</if>
+            <if test="place != null">#{place},</if>
+            <if test="time != null">#{time},</if>
+            <if test="quality != null">#{quality},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.GoodsDetail">
+        update `goods_detail`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="goodsId != null">
+                goods_id = #{goodsId},
+            </if>
+            <if test="place != null">
+                place = #{place},
+            </if>
+            <if test="time != null">
+                time = #{time},
+            </if>
+            <if test="quality != null">
+                quality = #{quality},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

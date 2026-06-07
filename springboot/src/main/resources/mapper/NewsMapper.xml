@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.NewsMapper">
+
+    <select id="selectAll" resultType="com.example.entity.News">
+        SELECT news.*
+        FROM
+        news
+        <where>
+            <if test="title != null and title != ''">AND news.title LIKE CONCAT('%', #{title}, '%')</if>
+            <if test="editor != null and editor != ''">AND news.editor LIKE CONCAT('%', #{editor}, '%')</if>
+            <if test="newsimg != null and newsimg != ''">AND news.newsimg LIKE CONCAT('%', #{newsimg}, '%')</if>
+            <if test="posttime != null and posttime != ''">AND news.posttime LIKE CONCAT('%', #{posttime}, '%')</if>
+            <if test="content != null and content != ''">AND news.content LIKE CONCAT('%', #{content}, '%')</if>
+        </where>
+        ORDER BY news.id DESC
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.News">
+        select * from `news` where id = #{id}
+    </select>
+
+
+    <delete id="deleteById">
+        delete from `news` where id = #{id}
+    </delete>
+<!--    动态新增-->
+    <insert id="insert" parameterType="com.example.entity.News" useGeneratedKeys="true">
+        insert into `news`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="title != null">title,</if>
+            <if test="editor != null">editor,</if>
+            <if test="newsimg != null">newsimg,</if>
+            <if test="posttime != null">posttime,</if>
+            <if test="content != null">content,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="title != null">#{title},</if>
+            <if test="editor != null">#{editor},</if>
+            <if test="newsimg != null">#{newsimg},</if>
+            <if test="posttime != null">#{posttime},</if>
+            <if test="content != null">#{content},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.News">
+        update `news`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="title != null">
+                title = #{title},
+            </if>
+            <if test="editor != null">
+                editor = #{editor},
+            </if>
+            <if test="newsimg != null">
+                newsimg = #{newsimg},
+            </if>
+            <if test="posttime != null">
+                posttime = #{posttime},
+            </if>
+            <if test="content != null">
+                content = #{content},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+    <select id="selectByName" resultType="com.example.entity.News">
+        select * from `news` where name = #{name}
+    </select>
+</mapper>

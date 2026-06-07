@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.VideoMapper">
+
+    <select id="selectAll" resultType="com.example.entity.Video">
+        SELECT video.*
+        FROM
+        video
+        <where>
+            <if test="title != null and title != ''">AND video.title LIKE CONCAT('%', #{title}, '%')</if>
+            <if test="videoimg != null and videoimg != ''">AND video.videoimg LIKE CONCAT('%', #{videoimg}, '%')</if>
+            <if test="link != null and link != ''">AND video.link LIKE CONCAT('%', #{link}, '%')</if>
+        </where>
+        ORDER BY video.id DESC
+    </select>
+    <select id="selectById" resultType="com.example.entity.Video">
+        select * from `video` where id = #{id}
+    </select>
+
+
+    <delete id="deleteById">
+        delete from `video` where id = #{id}
+    </delete>
+<!--    动态新增-->
+    <insert id="insert" parameterType="com.example.entity.Video" useGeneratedKeys="true">
+        insert into `video`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="title != null">title,</if>
+            <if test="videoimg != null">videoimg,</if>
+            <if test="link != null">link,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="title != null">#{title},</if>
+            <if test="videoimg != null">#{videoimg},</if>
+            <if test="link != null">#{link},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Video">
+        update `video`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="title != null">
+                title = #{title},
+            </if>
+            <if test="videoimg != null">
+                videoimg = #{videoimg},
+            </if>
+            <if test="link != null">
+                link = #{link},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+    <select id="selectByName" resultType="com.example.entity.Video">
+        select * from `video` where name = #{name}
+    </select>
+</mapper>
